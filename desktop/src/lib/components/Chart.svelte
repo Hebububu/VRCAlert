@@ -1,7 +1,13 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import * as echarts from 'echarts';
+  import * as echarts from 'echarts/core';
+  import { LineChart } from 'echarts/charts';
+  import { GridComponent, TooltipComponent, TitleComponent, MarkLineComponent } from 'echarts/components';
+  import { CanvasRenderer } from 'echarts/renderers';
   import type { MetricResponse } from '../types';
+
+  // Register only what this chart uses so the bundle doesn't include all of ECharts.
+  echarts.use([LineChart, GridComponent, TooltipComponent, TitleComponent, MarkLineComponent, CanvasRenderer]);
 
   interface Props {
     data: MetricResponse | null;
@@ -39,7 +45,7 @@
   }
 
   let container: HTMLDivElement;
-  let chart: echarts.ECharts | null = null;
+  let chart: echarts.EChartsType | null = null;
 
   onMount(() => {
     chart = echarts.init(container, undefined, { renderer: 'canvas' });
